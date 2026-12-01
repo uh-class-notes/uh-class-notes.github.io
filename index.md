@@ -128,7 +128,7 @@ Account Page: Displays the user's email, average rating for all posts, and amoun
 - [List of security-related, performance, or production-ready changes required or implemented]
 
 ## Continuous Integration
-- [CI status badge]
+[![CI](https://github.com/uh-class-notes/uh-class-notes/actions/workflows/ci.yml/badge.svg)](https://github.com/uh-class-notes/uh-class-notes/actions/workflows/ci.yml)
 - [Brief description of the CI pipeline (e.g., GitHub Actions, what it runs)]
 - [Link to the workflow definition file]
 
