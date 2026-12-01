@@ -89,6 +89,8 @@ Group Page: Shows all the groups the user is included in. Clicking on a group ta
 ### Account Page
 Account Page: Displays the user's email, average rating for all posts, and amount of posts. Underneath, a leaderboard is shown with all users on the website.
 
+![Account Page](images/account-page.png)
+
 ## Community Feedback
 - [Brief invitation to users to share their experience]
 - [Link to feedback form]
