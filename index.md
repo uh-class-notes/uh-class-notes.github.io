@@ -152,7 +152,7 @@ The GitHub Actions CI pipeline runs on pushes and pull requests to `main` or `ma
 
 ### Milestone 3: [Milestone Name]
 - [Goal of the milestone]
-- [Link to Project Board and/or Screenshot]
+- [**Project Board:** [View M3 issues](https://github.com/orgs/uh-class-notes/projects/4/views/1)
 
 ![Project Board 3](images/project-board-3.png)
 
