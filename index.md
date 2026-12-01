@@ -129,8 +129,9 @@ Account Page: Displays the user's email, average rating for all posts, and amoun
 
 ## Continuous Integration
 [![CI](https://github.com/uh-class-notes/uh-class-notes/actions/workflows/ci.yml/badge.svg)](https://github.com/uh-class-notes/uh-class-notes/actions/workflows/ci.yml)
-- [Brief description of the CI pipeline (e.g., GitHub Actions, what it runs)]
-- [Link to the workflow definition file]
+The GitHub Actions CI pipeline runs on pushes and pull requests to `main` or `master`. It provisions PostgreSQL, installs dependencies and Playwright browsers, generates the Prisma client, deploys migrations, runs ESLint and the Next.js build, and executes Playwright end-to-end tests.
+
+- [View the CI workflow definition](https://github.com/uh-class-notes/uh-class-notes/blob/main/.github/workflows/ci.yml)
 
 ## Development History
 - [Brief description of the project management methodology used, e.g., Issue Driven Project Management]
