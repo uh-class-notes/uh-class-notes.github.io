@@ -82,6 +82,10 @@ Edit Note Page: Similar to Create Note Page. Displays the details of the current
 ### Group Page
 Group Page: Shows all the groups the user is included in. Clicking on a group takes the user to a page that shows the notes posted in that group.
 
+![Group Page](images/group-page.png)
+![Group Page](images/group-viewing-page.png)
+
+
 ### Account Page
 Account Page: Displays the user's email, average rating for all posts, and amount of posts. Underneath, a leaderboard is shown with all users on the website.
 
