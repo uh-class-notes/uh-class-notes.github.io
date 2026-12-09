@@ -13,8 +13,6 @@ title: UH Class Notes
 * [Developer Guide](#developer-guide)
 * [Development History](#development-history)
 * [Continuous Integration](#continuous-integration)
-* [Walkthrough](#walkthrough)
-* [Example enhancements](#example-enhancements)
 * [Team](#team)
 
 ## Overview
@@ -92,25 +90,34 @@ Account Page: Displays the user's email, average rating for all posts, and amoun
 ![Account Page](images/account-page.png)
 
 ## Community Feedback
-- [Brief invitation to users to share their experience]
-- [Link to feedback form]
+Any feedback on UI or functionality improvements are welcome.
 
 ## Developer Guide
 ### Installation
-- [Step 1: Prerequisites]
-- [Step 2: Repository setup (clone/fork/template)]
-- [Step 3: Dependency installation command]
-- [Step 4: Command to run the application locally]
-
-### Application Design
-- [Base templates, boilerplates, or architectural patterns used]
-- [Links to relevant external documentation]
-
-### Data Model
-- [Description of primary collections/entities]
-- [Description of join collections or many-to-many relationships]
-
-![Data Model](images/data-model.png)
+1. Install <a href="https://www.postgresql.org/download/">PostgreSQL<a>
+2. Clone the UH-Class-Notes repository
+3. Install packages and dependencies
+    ```
+    npm install
+    ```
+4. Create a database using postgresql
+   ```
+   create db UH-Class-Notes
+   ```
+5. Change sample.env to .env
+6. Change DATABASE_URL to match your local database
+   ```
+   DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/UH-Class-Notes?schema=public"
+   ```
+8. Migrate the database and generate it
+   ```
+   npx prisma migrate dev
+   npx prisma generate
+   ```
+9. Run the application locally
+   ```
+   npm run dev
+   ```
 
 ### Initialization
 - [Details on configuration/settings files]
@@ -118,16 +125,15 @@ Account Page: Displays the user's email, average rating for all posts, and amoun
 
 ### Quality Assurance
 #### ESLint
-- [Instructions for running the linter]
-- [Expected successful output example]
+To run ESLint form your local machine
+```
+npm run lint
+```
 
 #### End-to-End Testing
 - [Testing framework used]
 - [Instructions for running tests in development mode]
 - [Instructions for running tests in continuous integration (CI) mode]
-
-## From Mockup to Production
-- [List of security-related, performance, or production-ready changes required or implemented]
 
 ## Continuous Integration
 [![CI](https://github.com/uh-class-notes/uh-class-notes/actions/workflows/ci.yml/badge.svg)](https://github.com/uh-class-notes/uh-class-notes/actions/workflows/ci.yml)
@@ -136,7 +142,6 @@ The GitHub Actions CI pipeline runs on pushes and pull requests to `main` or `ma
 - [View the CI workflow definition](https://github.com/uh-class-notes/uh-class-notes/blob/main/.github/workflows/ci.yml)
 
 ## Development History
-- [Brief description of the project management methodology used, e.g., Issue Driven Project Management]
 
 ### Milestone 1: Initial Application Release
 - **Goal:** Deliver a deployed landing page, core page mockups, project documentation, and the initial M1 project-board setup.
@@ -155,12 +160,6 @@ The GitHub Actions CI pipeline runs on pushes and pull requests to `main` or `ma
 - [**Project Board:** [View M3 issues](https://github.com/orgs/uh-class-notes/projects/4/views/1)
 
 ![Project Board 3](images/project-board-3.png)
-
-## Walkthrough 
-- []
-
-## Example enhancements
-- [List of potential future improvements, stretch goals, or simple tasks for new developers to practice with]
 
 ## Team
 - [Kenneth Chun](https://github.com/Kenneth-Chun)
