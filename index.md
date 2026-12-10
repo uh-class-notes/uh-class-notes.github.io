@@ -136,6 +136,36 @@ Prerequisites: install [Node.js LTS](https://nodejs.org/) and [PostgreSQL](https
    npm run dev
    ```
 
+### Application Design
+
+The application uses the Next.js App Router with server components and server actions for page rendering and database operations. React and React Bootstrap provide reusable components and responsive interfaces. NextAuth credentials authentication restricts protected features to signed-in users and supports `USER` and `ADMIN` roles.
+
+The primary application areas are:
+
+- Notes: browse, create, edit, download, bookmark, vote on, and report notes.
+- Classes: import UH course offerings, save classes, and associate notes with classes and semesters.
+- Groups: create study groups, invite users, accept or decline invitations, and view shared group notes.
+- Account: view leaderboard information, note activity, credits, and redeemable rewards.
+- Administration: review reported notes and manage site content and accounts.
+
+Prisma is used to access PostgreSQL, and protected server actions verify the current session before allowing users to change or delete resources.
+
+### Data Model
+
+The database is organized around users, notes, UH class information, groups, and community interactions:
+
+- **User**: stores the user's email, password, role, email-verification status, and reward credits. A user may own or create notes, saved classes, saved note classes, bookmarks, votes, reports, and group memberships.
+- **NoteData**: represents an uploaded note and includes its title, semester, subject, course number, section, instructor, date, visibility, file content or URL, and text content. Notes belong to a user and may receive votes, bookmarks, reports, and vote credits.
+- **Course, Term, Offering, and OfferingMeeting**: represent UH class catalog data imported from the UH course availability API. Courses have subject and course numbers, terms identify semesters and years, offerings identify sections and instructors, and meetings contain meeting times and locations.
+- **SavedClass**: connects a user to a specific UH offering when the user saves a class.
+- **SavedNoteClass**: records a user's selected course and section when organizing notes independently of the imported offering catalog.
+- **StudyGroup, StudyGroupMember, and StudyGroupInvite**: support group ownership, membership, roles, invitations, and invitation status.
+- **NoteVote and VoteCredit**: track leaderboard and credit activity so that a user's vote contributions and note popularity can be calculated without allowing duplicate voting records.
+- **NoteBookmark and NoteReport**: support saving notes for later and allowing community members to report inappropriate notes.
+- **RewardRedemption**: records rewards redeemed with account credits.
+
+UH class and offering data is loaded through the `import:classes` command. Development accounts and UH class data are loaded through `npm run seed`.
+
 ### Initialization
 
 The database schema is applied by the migration commands above. To load the development accounts and UH class data, run `npm run seed` against your local development database. The `npm run import:classes` command imports UH class offerings and meeting schedules; both commands default to term `202710` and campus `MAN`. Set `UH_TERM` or `UH_CAMPUS` before running an import to choose a different term or campus. Do not run development seed data against the production database.
