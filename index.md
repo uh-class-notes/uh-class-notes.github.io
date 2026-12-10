@@ -13,6 +13,7 @@ title: UH Class Notes
 * [Developer Guide](#developer-guide)
 * [Development History](#development-history)
 * [Continuous Integration](#continuous-integration)
+* [Contact Us](#contact-us)
 * [Team](#team)
 
 ## Overview
@@ -47,12 +48,12 @@ User Profile Page: A page that shows the notes a student has uploaded, the notes
 ![Landing Page](images/landing-page.png)
 
 ### Note Viewing Page
-Note Viewing Page: A page where users can view all posted notes or click on a card to read a specific document. On the side, there is a search bar for specific classes and a sort by feature that filters by semester, professor, and whether the user bookmarked a note.
+Note Viewing Page: A page where users can view all posted notes or click a card to read a specific document. A search bar allows users to find specific classes, and sorting options filter notes by semester, professor, or bookmark status.
 
 ![Note Viewing Page](images/note-viewing-page.png)
 
 ### Read Note Page
-Read Note Page: Accessed from clicking on a card form the Note Viewing Page. Displays all images in the post in a expanded view along with the title, class, professor, and semester. There is a bookmark and now a download button in the top right that allows users to save a specific note.
+Read Note Page: Accessed by clicking a card on the Note Viewing Page. Displays all images in an expanded view along with the title, class, professor, and semester. A bookmark and download button in the upper-right corner allow users to save a specific note.
 
 ![Read Note Page](images/read-note-page.png)
 
@@ -69,8 +70,8 @@ Sign in Page: A form that allows users to sign in with their UH email and passwo
 ### Create Note Page
 Create Note Page: Displays a form for the posting of a user's notes. In the form, there is a text input for the title, name of the class, name of the professor, and a description of the notes. A dropdown is used for selecting a semester. A section for uploading images is at the bottom.
 
-![Add Page](images/create-note-page.png)
-![Add Page2](images/create-note-page2.png)
+![Create Note Page](images/create-note-page.png)
+![Create Note Page Details](images/create-note-page2.png)
 
 ### Edit Note Page
 Edit Note Page: Similar to Create Note Page. Displays the details of the current post and allows for the original user to edit aspects of it. At the bottom there is a cancel or confirm button that saves the changes.
@@ -83,83 +84,138 @@ Group Page: Shows all the groups the user is included in. Clicking on a group ta
 ![Group Page](images/group-page.png)
 ![Group Page](images/group-viewing-page.png)
 
-
 ### Account Page
-Account Page: Displays the user's email, average rating for all posts, and amount of posts. Underneath, a leaderboard is shown with all users on the website.
+Account Page: Displays the user's email, average rating for all posts, and number of posts. Underneath, a leaderboard shows all users on the website.
 
 ![Account Page](images/account-page.png)
 
 ## Community Feedback
-Any feedback on UI or functionality improvements are welcome.
+
+### Suggestions and Solutions from Development Milestones
+During development, users suggested improvements in reporting, contribution incentives, class organization, and note privacy. The team proposed the following solutions:
+
+- **Reporting inappropriate notes:** Allow users to report notes and give administrators the ability to delete reported content.
+- **Encouraging note contributions:** Add a mystery prize connected to the leaderboard as an incentive for users to contribute notes.
+- **Saving and organizing classes:** Let users save classes or upload a class schedule so the application can automatically identify their enrolled classes.
+- **Privacy and group sharing:** Allow users to keep notes private and share them with selected members of a group.
+
+### Community Testing Feedback
+- **Testing method:** [Testing involved at least five UH community members outside ICS 314. Describe when and how they tested the application and the tasks they completed.] 
+- **What worked well:** [Common positive feedback.] 
+- **Issues and suggestions:** [Main problems or improvement ideas.] 
+- **Our response:** [Changes made or planned based on the feedback.] 
 
 ## Developer Guide
-### Installation
-1. Install <a href="https://www.postgresql.org/download/">PostgreSQL<a>
-2. Clone the UH-Class-Notes repository
-3. Install packages and dependencies
-    ```
-    npm install
-    ```
-4. Create a database using postgresql
+The application source code is in the [UH Class Notes repository](https://github.com/uh-class-notes/uh-class-notes). It is a Next.js application that uses PostgreSQL and Prisma.
+
+### Local installation
+
+Prerequisites: install [Node.js LTS](https://nodejs.org/) and [PostgreSQL](https://www.postgresql.org/download/).
+
+1. Clone the application repository and install its dependencies:
+
+   ```sh
+   git clone https://github.com/uh-class-notes/uh-class-notes.git
+   cd uh-class-notes
+   npm install
    ```
-   create db UH-Class-Notes
-   ```
-5. Change sample.env to .env
-6. Change DATABASE_URL to match your local database
-   ```
-   DATABASE_URL="postgresql://USER:PASSWORD@localhost:5432/UH-Class-Notes?schema=public"
-   ```
-8. Migrate the database and generate it
-   ```
+
+2. Create a local PostgreSQL database, for example `uh_class_notes`.
+3. Copy `sample.env` to `.env`. Set `DATABASE_URL` to the connection string for your local database, and set `AUTH_SECRET` to a unique secret. For local development, set `AUTH_URL` to `http://localhost:3000`.
+4. To test email verification, configure `GMAIL_USER` and `GMAIL_APP_PASSWORD` with a dedicated Gmail account and its Google App Password. Keep `.env` and all credentials private; never commit them.
+5. Apply the database migrations and generate the Prisma client:
+
+   ```sh
    npx prisma migrate dev
    npx prisma generate
    ```
-9. Run the application locally
-   ```
+
+6. Start the development server and open [http://localhost:3000](http://localhost:3000):
+
+   ```sh
    npm run dev
    ```
 
 ### Initialization
-- [Details on configuration/settings files]
-- [Instructions for loading default data or assets]
 
-### Quality Assurance
-#### ESLint
-To run ESLint form your local machine
-```
-npm run lint
-```
+The database schema is applied by the migration commands above. To load the development accounts and UH class data, run `npm run seed` against your local development database. The `npm run import:classes` command imports UH class offerings and meeting schedules; both commands default to term `202710` and campus `MAN`. Set `UH_TERM` or `UH_CAMPUS` before running an import to choose a different term or campus. Do not run development seed data against the production database.
 
-#### End-to-End Testing
-- [Testing framework used]
-- [Instructions for running tests in development mode]
-- [Instructions for running tests in continuous integration (CI) mode]
+### Quality assurance
+
+- Run ESLint with `npm run lint`.
+- Create a production build with `npm run build`.
+- Run the end-to-end Playwright tests with `npx playwright install` (first time only), followed by `npm run playwright`. The test command starts the production server, so build the application first. The local database must be migrated and the test environment variables must be configured.
+- Run `npm run format:check` to check formatting.
+
+GitHub Actions runs the migrations, lint, production build, and Playwright tests on pushes and pull requests to `main` or `master`. See the [CI workflow](https://github.com/uh-class-notes/uh-class-notes/blob/main/.github/workflows/ci.yml).
+
+### Deployment
+
+The production application is hosted on [Vercel](https://uh-class-notes.vercel.app/). To deploy, connect the `uh-class-notes/uh-class-notes` GitHub repository to a Vercel project and deploy the `main` branch. In the Vercel project settings, configure `DATABASE_URL` for the production PostgreSQL database, a secure `AUTH_SECRET`, `AUTH_URL` set to the public application URL, and the dedicated Gmail credentials `GMAIL_USER` and `GMAIL_APP_PASSWORD`. Do not use the example values from `sample.env` in production.
+
+Before deploying database schema changes, run `npx prisma migrate deploy` with `DATABASE_URL` set to the production database. Then deploy the application and verify it is available at the production URL. Keep production credentials in Vercel's environment-variable settings, not in the repository.
 
 ## Continuous Integration
 [![CI](https://github.com/uh-class-notes/uh-class-notes/actions/workflows/ci.yml/badge.svg)](https://github.com/uh-class-notes/uh-class-notes/actions/workflows/ci.yml)
-The GitHub Actions CI pipeline runs on pushes and pull requests to `main` or `master`. It provisions PostgreSQL, installs dependencies and Playwright browsers, generates the Prisma client, deploys migrations, runs ESLint and the Next.js build, and executes Playwright end-to-end tests.
+The GitHub Actions CI pipeline runs on pushes and pull requests to `main`. It provisions PostgreSQL, installs dependencies and Playwright browsers, generates the Prisma client, deploys migrations, runs ESLint and the Next.js build, and executes Playwright end-to-end tests.
 
 - [View the CI workflow definition](https://github.com/uh-class-notes/uh-class-notes/blob/main/.github/workflows/ci.yml)
 
 ## Development History
 
+The UH Class Notes team used [Issue Driven Project Management (IDPM)](https://courses.ics.hawaii.edu/ics314f26/morea/project-management/reading-guidelines-idpm.html) to plan releases and track development:
+
+- Work was organized into the M1, M2, and M3 milestones.
+- Each milestone's tasks were recorded as GitHub issues and tracked on its project board.
+- Issues described the work and included checklists; assigned issues identified a developer responsible for the task.
+- Issue descriptions specified `issue-<number>` branches; an M2 follow-up remains to audit branch naming.
+- The project boards tracked task status, and completed issues were closed.
+- Effort tracking was part of milestone reporting; the M2 board still has an open effort-tracking follow-up.
+
+The sections below summarize completed work and remaining work for each milestone.
+
 ### Milestone 1: Initial Application Release
-- **Goal:** Deliver a deployed landing page, core page mockups, project documentation, and the initial M1 project-board setup.
+- **Goal:** Deliver the first release with a clear Vercel landing page and login option, plus mockups for at least four additional pages.
+- **Completed work:**
+  - Deployed the landing page to Vercel with an explanation of the application and a login option.
+  - Created mockups for at least four additional pages, including note cards and an individual note view.
 - **Project Board:** [View M1 completed issues](https://github.com/orgs/uh-class-notes/projects/1/views/1)
 
 ![Project Board 1](images/project-board-1.png)
 
 ### Milestone 2: Expanded Database-Backed Application
-- **Goal:** Significantly expand the deployed application with additional pages and database read and write functionality.
+- **Goal:** Deliver at least four functional pages beyond the landing page, with database read/write functionality, automated tests, and continuous integration.
+- **Completed work:**
+  - Implemented database-backed note creation and display.
+  - Added class search and sorting, private posts, and the account leaderboard.
+  - Integrated API data retrieval for UH class offerings and related application data.
+  - Created a group-page mockup.
+  - Added Playwright availability tests for selected pages and forms, GitHub Actions CI, and a CI status badge.
+- **Follow-up:**
+  - Implement the remaining group-page functionality.
+  - Add Playwright tests for the remaining list pages.
 - **Project Board:** [View M2 issues](https://github.com/orgs/uh-class-notes/projects/2/views/1)
 
 ![Project Board 2](images/project-board-2.png)
 
-### Milestone 3: [Milestone Name]
-- [Goal of the milestone]
-- [**Project Board:** [View M3 issues](https://github.com/orgs/uh-class-notes/projects/4/views/1)
+### Milestone 3: Final Release and Community Validation
+- **Goal:** Expand the application with real UH data and new class, account, moderation, and leaderboard features, then validate it through acceptance testing and community feedback.
+- **Completed work:**
+  - Finished the group functionality that had been mockup-only in M2.
+  - Updated note records to store dates and added date-and-time sorting for notes.
+- **In progress:**
+  - Add class saving and semester schedules.
+  - Restrict registration to `@hawaii.edu` addresses.
+  - Add post moderation and reporting, and refine the leaderboard.
+- **Follow-up:**
+  - Add substantial real UH course data and student-contributed materials.
+  - Complete acceptance testing and finish the M3 board tasks.
+- **Project Board:** [View M3 issues](https://github.com/orgs/uh-class-notes/projects/4/views/1)
 
 ![Project Board 3](images/project-board-3.png)
+
+## Contact Us
+For questions, suggestions, or issues with NoteShare Mānoa, email us at [uhclassnotes@proton.me](mailto:uhclassnotes@proton.me).
 
 ## Team
 - [Kenneth Chun](https://github.com/Kenneth-Chun)
