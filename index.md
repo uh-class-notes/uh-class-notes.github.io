@@ -100,10 +100,10 @@ During development, users suggested improvements in reporting, contribution ince
 - **Privacy and group sharing:** Allow users to keep notes private and share them with selected members of a group.
 
 ### Community Testing Feedback
-- **Testing method:** [Testing involved at least five UH community members outside ICS 314. Describe when and how they tested the application and the tasks they completed.] 
-- **What worked well:** [Common positive feedback.] 
-- **Issues and suggestions:** [Main problems or improvement ideas.] 
-- **Our response:** [Changes made or planned based on the feedback.] 
+- **Testing method:** [Testing involved at least five UH community members outside ICS 314. They opened the nearly finished website and tested out the features with limited guidance. Raw opinions were voiced during testing and questions about functionality were asked.] 
+- **What worked well:** [The social media aspect seemed very apparent, and would likely be used for more than class notes. The idea behind the website seemed useful as study material is sometimes not provided by teachers.] 
+- **Issues and suggestions:** [The groups page didn't seem to have all the functionality expected, such as notes specifically for groups. The UX felt lacking is some areas such as clearing the search function and the dropdown menus feeling restrictive.] 
+- **Our response:** [Major issues with the web pages were addressed and improved based on the feedback. More vague improvements were dealt with on a case by case basis as some people expected different things out the website. What we ended up going with felt like a good balance between all the testers.] 
 
 ## Developer Guide
 The application source code is in the [UH Class Notes repository](https://github.com/uh-class-notes/uh-class-notes). It is a Next.js application that uses PostgreSQL and Prisma.
