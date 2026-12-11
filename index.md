@@ -77,6 +77,7 @@ Create Note Page: Displays a form for the posting of a user's notes. In the form
 Edit Note Page: Similar to Create Note Page. Displays the details of the current post and allows for the original user to edit aspects of it. At the bottom there is a cancel or confirm button that saves the changes.
 
 ![Edit Note Page](images/edit-note-page.png)
+![Edit Note Page Details](images/edit-note-page2.png)
 
 ### Group Page
 Group Page: Shows all the groups the user is included in. Clicking on a group takes the user to a page that shows the notes posted in that group.
