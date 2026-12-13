@@ -65,7 +65,7 @@ Your Notes Page: A similar page to Note Viewing Page that displays all the notes
 ### Sign in and Sign up
 Sign in Page: A form that allows users to sign in with their UH email and password.
 
-![Sign-in Page](images/sign-in-page.png)
+![Sign-in Page](images/signin-page.png)
 
 ### Create Note Page
 Create Note Page: Displays a form for the posting of a user's notes. In the form, there is a text input for the title, name of the class, name of the professor, and a description of the notes. A dropdown is used for selecting a semester. A section for uploading images is at the bottom.
